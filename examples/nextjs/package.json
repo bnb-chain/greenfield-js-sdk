@@ -8,6 +8,7 @@
     "build": "cross-env NODE_ENV=development next build",
     "build:qa": "cross-env NODE_ENV=test next build",
     "start": "next start",
+    "test": "node --test test/create-object.test.cjs",
     "lint": "next lint"
   },
   "dependencies": {

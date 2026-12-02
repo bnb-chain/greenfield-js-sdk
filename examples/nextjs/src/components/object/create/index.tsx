@@ -4,7 +4,7 @@ import { ChangeEvent, useState } from 'react';
 import { useAccount } from 'wagmi';
 
 export const CreateObject = () => {
-  const { address } = useAccount();
+  const { address, connector } = useAccount();
   const [file, setFile] = useState<File>();
   const [createObjectInfo, setCreateObjectInfo] = useState({
     bucketName: '',
@@ -45,8 +45,8 @@ export const CreateObject = () => {
         <br />
         <button
           onClick={async () => {
-            if (!address || !file) {
-              alert('Please select a file or address');
+            if (!address || !connector || !file) {
+              alert('Please connect a wallet and select a file');
               return;
             }
 
@@ -63,9 +63,7 @@ export const CreateObject = () => {
               expectCheckSums,
               fileType: file.type,
               creator: address,
-              // signType: 'authTypeV2',
-              signType: 'authTypeV1',
-              privateKey: '0x6547492644d0136f76ef65e3bd04a77d079ed38028f747700c6c6063564d7032',
+              signType: 'authTypeV2',
             });
 
             const simulateInfo = await createObjectTx.simulate({
@@ -80,7 +78,13 @@ export const CreateObject = () => {
               gasPrice: simulateInfo?.gasPrice || '5000000000',
               payer: address,
               granter: '',
-              // privateKey: '0x6547492644d0136f76ef65e3bd04a77d079ed38028f747700c6c6063564d7032',
+              signTypedDataCallback: async (addr, message) => {
+                const provider = await connector.getProvider();
+                return await provider.request({
+                  method: 'eth_signTypedData_v4',
+                  params: [addr, message],
+                });
+              },
             });
 
             const uploadRes = await client.object.uploadObject({
