@@ -1,4 +1,5 @@
 import { chains, publicClient, RainbowTrustWalletConnector, webSocketPublicClient } from '@/config';
+import { WALLETCONNECT_PROJECT_ID } from '@/config/env';
 import '@/styles/globals.css';
 import {
   connectorsForWallets,
@@ -10,7 +11,7 @@ import { trustWallet } from '@rainbow-me/rainbowkit/wallets';
 import type { AppProps } from 'next/app';
 import { createConfig, WagmiConfig } from 'wagmi';
 
-const projectId = '9bf3510aab08be54d5181a126967ee71';
+const projectId = WALLETCONNECT_PROJECT_ID;
 const { wallets } = getDefaultWallets({
   projectId,
   appName: 'greenfield js sdk demo',

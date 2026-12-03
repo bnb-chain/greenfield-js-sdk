@@ -2,6 +2,13 @@
 
 Use [React](https://react.dev/) and [Next.js](https://nextjs.org/)
 
+## WalletConnect setup
+
+From `examples/nextjs`, run `cp .env.simple .env`. Create an app project in the
+[WalletConnect Dashboard](https://dashboard.walletconnect.com), then set
+`NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID` in `.env` to your project's ID before starting or building
+the demo.
+
 ## Usage case
 
 * tx

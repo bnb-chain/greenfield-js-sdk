@@ -37,16 +37,18 @@ Clone the project and install dependencies:
 
 and build package:
 ```bash
-> pnpm run -r build
+> pnpm -F "@bnb-chain/**" build
 ```
 
 and then copy env template file:
 ```bash
+> cd examples/nextjs
 > cp .env.simple .env
 ```
 
 and then enter your own configuration. Take testnet, for example:
 ```bash
+NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID=
 NEXT_PUBLIC_GRPC_URL=https://gnfd-testnet-fullnode-tendermint-us.bnbchain.org
 NEXT_PUBLIC_GREENFIELD_RPC_URL=https://gnfd-testnet-fullnode-tendermint-us.bnbchain.org
 NEXT_PUBLIC_GREEN_CHAIN_ID=5600
@@ -57,6 +59,8 @@ NEXT_PUBLIC_BSC_CHAIN_ID=97
 NEXT_PUBLIC_TOKEN_HUB_CONTRACT_ADDRESS=
 NEXT_PUBLIC_CROSS_CHAIN_CONTRACT_ADDRESS=
 ```
+
+Follow the [WalletConnect setup](./examples/nextjs/README.md#walletconnect-setup) to fill in your project ID.
 
 > The contract address may be outdated due to Greenfield reset, refer to https://docs.bnbchain.org/greenfield-docs/docs/guide/dapp/contract-list get the latest contract address.
 
