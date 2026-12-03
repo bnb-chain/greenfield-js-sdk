@@ -73,7 +73,7 @@ const connectors = connectorsForWallets(
   ],
   {
     appName: 'gnfd demo',
-    projectId: '9bf3510aab08be54d5181a126967ee71',
+    projectId: env.WALLETCONNECT_PROJECT_ID,
   },
 );
 
