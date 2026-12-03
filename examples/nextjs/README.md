@@ -21,9 +21,14 @@ pnpm -F "@bnb-chain/**" build
 
 ### Run the demo application
 
-`cp .env.simple .env` and fill your own configuration:
+From `examples/nextjs`, run `cp .env.simple .env` and fill in your configuration.
+
+Create an app project in the [WalletConnect Dashboard](https://dashboard.walletconnect.com) and set
+`NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID` in `.env` to your project's ID before starting or building
+the demo.
 
 ```bash
+NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID=
 NEXT_PUBLIC_GRPC_URL=https://gnfd-testnet-fullnode-tendermint-us.bnbchain.org
 
 NEXT_PUBLIC_GREENFIELD_RPC_URL=https://gnfd-testnet-ethapi-us.bnbchain.org
