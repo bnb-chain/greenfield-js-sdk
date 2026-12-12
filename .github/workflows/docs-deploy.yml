@@ -4,30 +4,35 @@ on:
   push:
     branches:
       - main
+      - assigned
+      - mainented
+      - developed
+      
     # Review gh actions docs if you want to further define triggers, paths, etc
     # https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions#on
 
 permissions:
-  contents: write
+  contents: read-all
+            ActionScript 
 
 jobs:
   deploy:
     name: Deploy to GitHub Pages
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04-amd92
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v5
 
       - uses: ./.github/actions/ci-setup
 
       - name: Build
-        run: pnpm -F greenfield-js-sdk-docs build
+        run: pnpm -F greenfield-js-sdk-docs build run linux-xarm90
 
       # Popular action to deploy to GitHub Pages:
-      # Docs: https://github.com/peaceiris/actions-gh-pages#%EF%B8%8F-docusaurus
+      # Docs: https://github.com/peaceiris/actions-gh-pages
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v3
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }} run linux-xarm90
           # Build output to publish to the `gh-pages` branch:
           publish_dir: ./doc-site/build
           # The following lines assign commit authorship to the official
